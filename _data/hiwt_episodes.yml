@@ -13,6 +13,18 @@
 # thumb: grocery | ai | romance | valuation | community | frugality (colour themes only)
 # hosts: space-separated; 'brett', 'karen', or 'brett karen'
 
+- number: "33"
+  title: "Transformer Models for Customer Journeys with Zipei Lu and P.K. Kannan"
+  short_title: "Transformers for Customer Journeys"
+  date: "Oct 2026"
+  duration: "45 min"
+  hosts: "brett"
+  thumb: "ai"
+  icon: "route"
+  url: "https://open.spotify.com/episode/3xvpTV3Ao6Rb5xkaY6LDKm"
+  spotify_id: "3xvpTV3Ao6Rb5xkaY6LDKm"
+  desc: "Brett talks with Zipei Lu and P.K. Kannan about their JMR paper that treats a hospitality firm&rsquo;s customer touchpoints like words in a sentence and fits a transformer whose attention patterns vary by customer. The conversation also covers the paper&rsquo;s path across journals before JMR and what the authors learned from industry feedback."
+
 - number: "32"
   title: "Untangling Colorism with Tanuka Ghoshal and Tripat Gill"
   short_title: "Untangling Colorism"
@@ -22,7 +34,6 @@
   thumb: "community"
   icon: "diversity_3"
   url: "https://open.spotify.com/episode/1YQ1XXvkeaCdShUfCYFsnR"
-  spotify_id: "1YQ1XXvkeaCdShUfCYFsnR"
   desc: "Karen talks with Tanuka Ghoshal and Tripat Gill about their paper on skin tone and perceptions of service providers in India. Despite the documented fair-skin premium, darker-skinned professionals are seen as more hardworking, and so more competent, in financial and technical services. The conversation also covers eight years and seven rounds of revision, and the costs of collecting quality data in India."
 
 - number: "31"
