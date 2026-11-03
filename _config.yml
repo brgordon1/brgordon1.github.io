@@ -22,7 +22,7 @@ repository               : ""
 #               Additional customization can be done by editing /_includes/author-profile.html
 author:
   # Biographic information
-  avatar           : "brett-gordon-kellogg-faculty-400.png"
+  avatar           : "brett-gordon-stanford.png"
   name             : "Brett R. Gordon"
   pronouns         : #  "he/him"
   bio              : #"Brett Gordon is an Assistant Professor at Northwestern University."
