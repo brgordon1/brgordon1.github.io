@@ -753,7 +753,7 @@ author_profile: true
 </head>
 <body>
 {% assign latest = site.data.hiwt_episodes | first %}
-{% if latest.hosts contains 'brett' and latest.hosts contains 'karen' %}{% assign latest_hosts = 'Brett &amp; Karen' %}{% elsif latest.hosts contains 'brett' %}{% assign latest_hosts = 'Brett' %}{% else %}{% assign latest_hosts = 'Karen' %}{% endif %}
+{% if latest.guest_host %}{% assign latest_hosts = latest.guest_host %}{% elsif latest.hosts contains 'brett' and latest.hosts contains 'karen' %}{% assign latest_hosts = 'Brett &amp; Karen' %}{% elsif latest.hosts contains 'brett' %}{% assign latest_hosts = 'Brett' %}{% else %}{% assign latest_hosts = 'Karen' %}{% endif %}
 
 <header class="podcast-topbar">
   <div class="topbar-inner">
@@ -847,10 +847,11 @@ author_profile: true
       <button class="filter-btn" data-filter="brett">Brett</button>
       <button class="filter-btn" data-filter="karen">Karen</button>
       <button class="filter-btn" data-filter="both">Brett &amp; Karen</button>
+      <button class="filter-btn" data-filter="guest">Guest hosts</button>
     </div>
 
     <div class="episode-list">
-      {% for ep in site.data.hiwt_episodes %}{% if forloop.first %}<article class="episode episode--embedded" id="latest-episode" data-host="{{ ep.hosts }}">
+      {% for ep in site.data.hiwt_episodes %}{% if forloop.first %}<article class="episode episode--embedded" id="latest-episode" data-host="{{ ep.hosts }}"{% if ep.guest_host %} data-guest="{{ ep.guest_host }}"{% endif %}>
         <div class="episode-main">
           <div class="ep-thumb ep-thumb--{{ ep.thumb }}"><span class="material-symbols-outlined">{{ ep.icon }}</span></div>
           <div class="ep-body">
@@ -867,7 +868,7 @@ author_profile: true
         <div class="ep-embed">
           <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/episode/{{ ep.spotify_id }}?utm_source=generator" width="100%" height="352" frameborder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Spotify player for {{ ep.short_title }} episode"></iframe>
         </div>
-      </article>{% else %}<a class="episode" href="{{ ep.url }}" target="_blank" rel="noopener" data-host="{{ ep.hosts }}">
+      </article>{% else %}<a class="episode" href="{{ ep.url }}" target="_blank" rel="noopener" data-host="{{ ep.hosts }}"{% if ep.guest_host %} data-guest="{{ ep.guest_host }}"{% endif %}>
         <div class="ep-thumb ep-thumb--{{ ep.thumb }}"><span class="material-symbols-outlined">{{ ep.icon }}</span></div>
         <div class="ep-body">
           <div class="ep-title">{{ ep.title }}</div>
@@ -887,8 +888,9 @@ author_profile: true
   // Inject host tags into each episode's meta line
   document.querySelectorAll('.episode-list .episode').forEach(function(ep) {
     var hosts = (ep.getAttribute('data-host') || '').split(' ');
-    var label = (hosts.indexOf('brett') !== -1 && hosts.indexOf('karen') !== -1)
-      ? 'Brett &amp; Karen'
+    var guest = ep.getAttribute('data-guest');
+    var label = guest ? guest
+      : (hosts.indexOf('brett') !== -1 && hosts.indexOf('karen') !== -1) ? 'Brett &amp; Karen'
       : hosts.indexOf('brett') !== -1 ? 'Brett' : 'Karen';
     var meta = ep.querySelector('.ep-meta');
     if (meta) {

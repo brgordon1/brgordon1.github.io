@@ -9,8 +9,9 @@ Prints a JSON report to stdout:
 
 Each entry in new_episodes carries the mechanical fields (number, title, date,
 duration, url, spotify_id) plus the raw feed description. The editorial fields
-(short_title, hosts, thumb, icon, desc) are left for a human or an agent to
-fill in, because they require judgment the feed cannot supply.
+(short_title, hosts, guest_host, thumb, icon, desc) are left for a human or an agent to
+fill in, because they require judgment the feed cannot supply; host_hint is a
+guess at hosts from the feed text.
 
 Exit codes:
     0  no new episodes
@@ -88,6 +89,15 @@ def pubdate_to_label(text):
     return "{} {}".format(m.group(2), m.group(3)) if m else None
 
 
+def host_hint(description):
+    """Guess the hosts from the feed text. Guest-hosted episodes must not fall
+    through to the page's default label, so flag them for a human to confirm."""
+    found = [h for h in ("brett", "karen") if re.search(r"\b{}\b".format(h), description, re.I)]
+    if found:
+        return " ".join(found)
+    return "guest -- neither Brett nor Karen named; set guest_host to the host's full name"
+
+
 def resolve_spotify_id(expected_title):
     """The RSS feed does not carry open.spotify.com episode IDs, which the embed
     player needs. The show's embed page exposes the most recent episode's ID;
@@ -123,8 +133,10 @@ def verify_data_file(path):
         if e.get("thumb") and e["thumb"] not in VALID_THUMBS:
             problems.append("{}: unknown thumb '{}'".format(where, e["thumb"]))
         hosts = (e.get("hosts") or "").split()
-        if not hosts or any(h not in ("brett", "karen") for h in hosts):
+        if not hosts or any(h not in ("brett", "karen", "guest") for h in hosts):
             problems.append("{}: bad hosts '{}'".format(where, e.get("hosts")))
+        if ("guest" in hosts) != bool(e.get("guest_host")):
+            problems.append("{}: hosts 'guest' and guest_host must be set together".format(where))
     # the first entry is the embedded latest episode and drives the hero block
     if entries:
         for f in ("spotify_id", "short_title"):
@@ -182,6 +194,7 @@ def main():
             "spotify_id": None,
             "feed_description": re.sub(r"<[^>]+>", " ", item.findtext("description") or "").strip(),
         }
+        rec["host_hint"] = host_hint(rec["feed_description"])
         sid, err = resolve_spotify_id(title)
         rec["spotify_id"] = sid
         if err:

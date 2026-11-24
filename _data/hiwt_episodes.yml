@@ -5,13 +5,28 @@
 #
 # To add an episode:
 #   1. python3 scripts/hiwt_check_feed.py     # reports anything new, with its Spotify ID
-#   2. add it as the new first entry
+#   2. add it as the new first entry (check host_hint in the report for guest hosts)
 #   3. delete the spotify_id line from the entry it displaced -- only the first
 #      entry may have one, or two players render
 #   4. python3 scripts/hiwt_check_feed.py --verify   # must report 0 problems
 #
 # thumb: grocery | ai | romance | valuation | community | frugality (colour themes only)
-# hosts: space-separated; 'brett', 'karen', or 'brett karen'
+# hosts: space-separated; 'brett', 'karen', or 'brett karen'; use 'guest' plus a
+#   guest_host: "Full Name" line when someone else hosts; the name becomes the
+#   episode's host label and the episode appears under the 'Guest hosts' filter
+
+- number: "34"
+  title: "How Debt Age Affects Payment Decisions with Alicia Johnson"
+  short_title: "Debt Age and Prepayment"
+  date: "Nov 2026"
+  duration: "33 min"
+  hosts: "guest"
+  guest_host: "Simon Blanchard"
+  thumb: "frugality"
+  icon: "credit_card"
+  url: "https://open.spotify.com/episode/2CFKO4WRIvaKrxc0oRvjD9"
+  spotify_id: "2CFKO4WRIvaKrxc0oRvjD9"
+  desc: "JMR Co-Editor Simon Blanchard talks with Alicia Johnson about her paper with Daniel Villanova, Julio Sevilla, Mathew Isaac, and Rajesh Bagchi on why consumers pay down their older loans first, even when the newer one would save more. The authors trace this costly habit to the effort already invested in the older debt. The conversation also covers how two teams found they were chasing the same idea and how the review process shaped the paper&rsquo;s explanation."
 
 - number: "33"
   title: "Transformer Models for Customer Journeys with Zipei Lu and P.K. Kannan"
@@ -22,7 +37,6 @@
   thumb: "ai"
   icon: "route"
   url: "https://open.spotify.com/episode/3xvpTV3Ao6Rb5xkaY6LDKm"
-  spotify_id: "3xvpTV3Ao6Rb5xkaY6LDKm"
   desc: "Brett talks with Zipei Lu and P.K. Kannan about their JMR paper that treats a hospitality firm&rsquo;s customer touchpoints like words in a sentence and fits a transformer whose attention patterns vary by customer. The conversation also covers the paper&rsquo;s path across journals before JMR and what the authors learned from industry feedback."
 
 - number: "32"
