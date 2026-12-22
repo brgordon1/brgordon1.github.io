@@ -15,6 +15,18 @@
 #   guest_host: "Full Name" line when someone else hosts; the name becomes the
 #   episode's host label and the episode appears under the 'Guest hosts' filter
 
+- number: "35"
+  title: "The Job Market Paper: Ten Faculty Look Back"
+  short_title: "The Job Market Paper"
+  date: "Dec 2026"
+  duration: "63 min"
+  hosts: "brett karen"
+  thumb: "community"
+  icon: "work"
+  url: "https://open.spotify.com/episode/6pB2QB2nDDoMzzqEs1kB0P"
+  spotify_id: "6pB2QB2nDDoMzzqEs1kB0P"
+  desc: "Brett and Karen look back on their own job market papers and hear from ten marketing faculty about theirs. The conversations cover choosing the idea, developing the paper, presenting and publishing it, and sometimes rethinking the research under pressure. The guests also share lessons on tough questions and conflicting advice, and what they would tell doctoral students going on the market."
+
 - number: "34"
   title: "How Debt Age Affects Payment Decisions with Alicia Johnson"
   short_title: "Debt Age and Prepayment"
@@ -25,7 +37,6 @@
   thumb: "frugality"
   icon: "credit_card"
   url: "https://open.spotify.com/episode/2CFKO4WRIvaKrxc0oRvjD9"
-  spotify_id: "2CFKO4WRIvaKrxc0oRvjD9"
   desc: "JMR Co-Editor Simon Blanchard talks with Alicia Johnson about her paper with Daniel Villanova, Julio Sevilla, Mathew Isaac, and Rajesh Bagchi on why consumers pay down their older loans first, even when the newer one would save more. The authors trace this costly habit to the effort already invested in the older debt. The conversation also covers how two teams found they were chasing the same idea and how the review process shaped the paper&rsquo;s explanation."
 
 - number: "33"
